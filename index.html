@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT LOVE.exe</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #020604;
+            color: #39ff88;
+            font-family: Consolas, monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .terminal {
+            width: 90%;
+            max-width: 750px;
+            border: 1px solid #39ff88;
+            padding: 35px;
+            box-shadow: 0 0 30px #0b5c2c55;
+            background: #050d08;
+        }
+
+        .top {
+            color: #168d4b;
+            border-bottom: 1px solid #168d4b;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px #39ff88;
+        }
+
+        .line {
+            margin: 15px 0;
+            color: #a0ffbd;
+            font-size: 14px;
+        }
+
+        .success {
+            color: #39ff88;
+            margin-top: 25px;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 25px;
+            background: transparent;
+            color: #39ff88;
+            border: 1px solid #39ff88;
+            font-family: Consolas, monospace;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #39ff88;
+            color: #020604;
+            box-shadow: 0 0 25px #39ff88;
+        }
+
+        .cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+
+        
+        input {
+            padding: 15px;
+            background: #020604;
+            color: #39ff88;
+            border: 1px solid #39ff88;
+            font-family: Consolas, monospace;
+            font-size: 16px;
+            outline: none;
+            width: 100%;margin-top: 10px;}
+            .hack-log {
+                margin-top: 25px;
+                color: #39ff88;
+                font-size: 13px;
+                line-height: 2;
+                text-shadow: 0 0 8px #39ff88;
+            }
+
+.secret-message {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid #39ff88;
+    background: #07150c;
+    text-align: center;
+    animation: appear 1.5s ease;
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+.secret-message h2 {
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #39ff88;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+        }
+       #matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.terminal {
+    position: relative;
+    z-index: 1;
+} 
+    </style>
+</head>
+
+<body>
+    <canvas id="matrix"></canvas>
+
+    <div class="terminal">
+        <div class="top">
+            PROJECT LOVE.exe // PRIVATE SERVER
+        </div>
+
+        <h1>WELCOME, USER.</h1>
+
+        <p class="line">> Initializing secret connection...</p>
+        <p class="line">> Scanning database...</p>
+        <p class="line">> Searching for someone special...</p>
+
+        <p class="success">
+            [SUCCESS] A SPECIAL PERSON HAS BEEN FOUND.
+        </p>
+
+        
+<div class="login" id="login">
+    <p class="line">> ENTER YOUR PASSWORD:</p>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter password..."
+    >
+
+    <button onclick="checkPassword()">
+        [ ACCESS SYSTEM ]
+    </button>
+
+    <p id="result" class="success"></p>
+</div>
+<div id="hacking" class="hack-log" style="display:none;">
+</div>
+
+<div id="secret" class="secret-message">
+    <h2>❤️ LOVE.txt ❤️</h2>
+    <p id="loveText"></p>
+</div>
+</div>
+<script>
+       function checkPassword() {
+    let password = document.getElementById("password").value;
+
+    if (password === "TIFFANY") {
+
+        document.getElementById("result").innerHTML =
+            "ACCESS GRANTED. WELCOME.";
+
+        document.getElementById("login").style.display = "none";
+
+        let hacking = document.getElementById("hacking");
+        hacking.style.display = "block";
+
+        let messages = [
+    "> PASSWORD ACCEPTED...",
+    "> BYPASSING SECURITY...",
+    "> DECRYPTING FILES...",
+    "> SEARCHING FOR SECRET MESSAGE...",
+    "> FILE FOUND: LOVE.txt",
+    "> ACCESSING..."
+];
+
+let index = 0;
+
+let timer = setInterval(function() {
+
+    let line = document.createElement("p");
+
+    line.textContent = messages[index];
+
+    hacking.appendChild(line);
+
+    index++;
+
+    if (index === messages.length) {
+
+        clearInterval(timer);
+
+       
+setTimeout(function() {
+    document.getElementById("secret").style.display = "block";
+
+    let text = [
+        "Ну привет, мой любимый ❤️",
+        "",
+        "Если ты читаешь это, значит, взлом прошёл успешно. Но моё сердечко ты взломал уже давно.",
+        "",
+        "Я создала этот маленький сайт, чтобы подарить тебе частичку своей любви. Возможно, мой код не идеален, зато чувства к тебе самые настоящие.",
+        "",
+        "Я очень тебя люблю. ❤️",
+        "",
+        "P.S. Ты мой любимый человек. 🤭"
+    ];
+
+    let message = text.join("\n");
+    let i = 0;
+
+    function typeText() {
+        if (i < message.length) {
+            document.getElementById("loveText").textContent += message[i];
+            i++;
+            setTimeout(typeText, 45);
+        }
+    }
+
+    typeText();
+
+}, 1000);
+
+    }
+
+}, 900);
+
+    } else {
+        document.getElementById("result").innerHTML =
+            "ACCESS DENIED. TRY AGAIN.";
+    }
+}
+    
+</script>
+
+
+        <p class="line cursor">> Waiting for command_</p>
+    </div>
+
+</body>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const symbols = "01アイウエオカキクケコLOVE";
+const fontSize = 16;
+
+let columns = Math.floor(canvas.width / fontSize);
+let drops = Array(columns).fill(1);
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(2, 6, 4, 0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#39ff88";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const symbol = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        ctx.fillText(
+            symbol,
+            i * fontSize,
+            drops[i] * fontSize
+        );
+
+        if (drops[i] * fontSize > canvas.height &&
+            Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(drawMatrix, 50);
+
+window.addEventListener("resize", function() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    columns = Math.floor(canvas.width / fontSize);
+    drops = Array(columns).fill(1);
+});
+</script>
+</body>
+</html>
+
+</html>
